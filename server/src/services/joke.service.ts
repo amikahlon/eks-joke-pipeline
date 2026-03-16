@@ -1,23 +1,13 @@
-export interface DadJokeApiResponse {
-  id: string;
-  joke: string;
-  status: number;
-}
-
-export interface JokeResponse {
-  id: string;
-  joke: string;
-  length: number;
-}
+import { env } from "../config/env.config";
+import { DadJokeApiResponse, JokeResponse } from "../types/joke.types";
 
 export class JokeService {
   private readonly jokeApiUrl: string;
   private readonly userAgent: string;
 
   constructor() {
-    this.jokeApiUrl =
-      process.env.DAD_JOKE_API_URL || "https://icanhazdadjoke.com/";
-    this.userAgent = process.env.APP_NAME || "eks-joke-pipeline";
+    this.jokeApiUrl = env.dadJokeApiUrl;
+    this.userAgent = env.appName;
   }
 
   public async getRandomJoke(): Promise<JokeResponse> {

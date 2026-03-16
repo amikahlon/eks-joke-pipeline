@@ -27,6 +27,7 @@ body {
   color: var(--foreground);
   font-family: "Segoe UI", "Trebuchet MS", sans-serif;
   margin: 0;
+  overflow-x: hidden;
 }
 
 * {
@@ -74,9 +75,9 @@ body {
 }
 
 .joke-page__content-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .joke-page__panel {
@@ -100,6 +101,7 @@ body {
     rgba(235, 247, 242, 0.72),
     rgba(250, 255, 253, 0.98)
   );
+  overflow: hidden;
 }
 
 .joke-page__panel-title {
@@ -181,8 +183,8 @@ body {
 
 .joke-page__system-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .joke-page__kv {
@@ -190,34 +192,51 @@ body {
   border: 1px solid #dde7e2;
   background: #fbfffd;
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
   gap: 10px;
+  min-height: 88px;
 }
 
 .joke-page__kv span {
   color: #617287;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .joke-page__kv strong {
   color: #1f2f43;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  text-align: right;
+  text-align: left;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 
 .joke-page__kv--full {
-  flex-direction: column;
-  align-items: flex-start;
+  grid-column: span 2;
 }
 
 .joke-page__kv--full strong {
   text-align: left;
+}
+
+@media (max-width: 1080px) {
+  .joke-page__system-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .joke-page__system-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .joke-page__kv--full {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 640px) {
@@ -231,7 +250,6 @@ body {
   }
 
   .joke-page__content-grid {
-    grid-template-columns: 1fr;
     gap: 12px;
   }
 
@@ -241,5 +259,13 @@ body {
 
   .joke-page__joke-box {
     padding: 16px;
+  }
+
+  .joke-page__kv--full {
+    grid-column: span 1;
+  }
+
+  .joke-page__system-grid {
+    grid-template-columns: 1fr;
   }
 }
