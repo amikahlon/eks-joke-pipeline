@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  server:
+    build:
+      context: ./server
+    container_name: eks-joke-server
+    environment:
+      PORT: 4000
+      CLIENT_ORIGIN: http://localhost:3000
+      DAD_JOKE_API_URL: https://icanhazdadjoke.com/
+      APP_NAME: eks-joke-pipeline
+    ports:
+      - "4000:4000"
+
+  client:
+    build:
+      context: ./client
+      args:
+        INTERNAL_API_BASE_URL: http://server:4000
+    container_name: eks-joke-client
+    depends_on:
+      - server
+    environment:
+      INTERNAL_API_BASE_URL: http://server:4000
+    ports:
+      - "3000:3000"
